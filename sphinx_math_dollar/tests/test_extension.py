@@ -23,5 +23,9 @@ def test_sphinx_build(app, status, warning):
     assert r"\[math\]" not in html
     assert r"\[nomath\]" not in html
 
+    assert "<strong>t</strong>est" in html
+    assert r"\(\alpha\)" in html
+    assert "and $5 with <strong>foo</strong>bar." in html
+
     assert not status.read()
     assert not warning.read()

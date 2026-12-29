@@ -49,6 +49,8 @@ No double math :math:`$nomath$`, :math:`$$nomath$$`
 
 Double dollar signs $$displaymath$$.
 
+**t**\ est $\alpha$ and \$5 with **foo**\ bar.
+
 List items are manually disabled in the blacklist in conf.py
 
 1. $nomath$

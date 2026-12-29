@@ -45,11 +45,14 @@ class MathDollarReplacer(GenericNodeVisitor):
                     )
                 return
             parent = parent.parent
-        # See https://github.com/sympy/sphinx-math-dollar/issues/22
-        data = split_dollars(str(node).replace("\x00", "\\"))
+        # Only escaped dollars need to be recognized before splitting.
+        # Leave other docutils escape markers intact in ordinary text.
+        data = split_dollars(str(node).replace("\x00$", r"\$"))
         nodes = []
         has_math = False
         for typ, text in data:
+            if typ in ("math", "display math"):
+                text = text.replace("\x00", "\\")  # See issue #22.
             if typ == "math":
                 has_math = True
                 nodes.append(math(text, Text(text)))
